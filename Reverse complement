@@ -1,0 +1,47 @@
+#include <stdio.h>
+#include <string.h>
+#include <ctype.h>
+
+char complement(char base) {
+    base = toupper(base);
+    if      (base == 'A') return 'T';
+    else if (base == 'T') return 'A';
+    else if (base == 'G') return 'C';
+    else if (base == 'C') return 'G';
+    else                  return 'N';
+}
+
+void reverse(char *str) {
+    int i = 0;
+    int j = strlen(str) - 1;
+    while (i < j) {
+        char temp = str[i];
+        str[i] = str[j];
+        str[j] = temp;
+        i++;
+        j--;
+    }
+}
+
+void reverseComplement(char *sequence) {
+    int len = strlen(sequence);
+    for (int i = 0; i < len; i++) {
+        sequence[i] = complement(sequence[i]);
+    }
+    reverse(sequence);
+}
+
+int main() {
+    char sequence[1000];
+
+    printf("Enter a DNA sequence: ");
+    scanf("%s", sequence);
+
+    printf("Original sequence  : %s\n", sequence);
+
+    reverseComplement(sequence);
+
+    printf("Reverse complement : %s\n", sequence);
+
+    return 0;
+}
